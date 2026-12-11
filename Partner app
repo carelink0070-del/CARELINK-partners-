@@ -1,0 +1,28 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import com.example.data.firebase.AppCheckInitializer
+import com.example.ui.CarelinkApp
+import com.example.ui.theme.CarelinkTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        AppCheckInitializer.init(applicationContext, isDebug = true)
+
+        setContent {
+            CarelinkTheme {
+                CarelinkApp(
+                    onShowAppCheckDialog = { errorMsg ->
+                        runOnUiThread {
+                            AppCheckInitializer.showDebugTokenDialog(this@MainActivity, errorMsg)
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
